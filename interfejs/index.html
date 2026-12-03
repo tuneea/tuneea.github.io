@@ -5,7 +5,7 @@
   <link rel="icon" href="../favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Интерфейс · Tune 🔥</title>
-  <meta name="description" content="Интерфейс Tune 🔥: удобство на ГУ, цветовые схемы, шрифты. Toyota Camry 80, Highlander 2025 и Highlander 2026." />
+  <meta name="description" content="Интерфейс Tune 🔥: удобство на ГУ, цветовые схемы, шрифты. Toyota Camry 80 / Highlander / RAV4 и Geely Monjaro." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -267,9 +267,32 @@
       margin-top: 10px; color: var(--muted); font-size: 14px; font-weight: 700;
     }
 
+    .brand-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 14px;
+    }
+    .brand-logo {
+      height: 42px;
+      width: auto;
+      flex-shrink: 0;
+      display: block;
+      object-fit: contain;
+    }
+    .brand-logo.toyota { height: 46px; }
+    .brand-logo.geely { height: 28px; }
     .car-switch {
       display: flex; flex-wrap: wrap; gap: 12px;
-      margin-top: 8px;
+      margin-top: 0;
+      flex: 1;
+      min-width: 220px;
     }
     .car-btn {
       display: inline-flex; align-items: center; justify-content: center;
@@ -313,6 +336,8 @@
       .points, .gallery { grid-template-columns: 1fr; }
       .card { padding: 24px; border-radius: 24px; }
       .shot.wide { grid-column: auto; }
+      .brand-row { align-items: flex-start; }
+      .brand-logo { margin-top: 6px; }
       .car-btn { width: 100%; }
       .lightbox { padding: 64px 12px 80px; }
       .lightbox-prev, .lightbox-next {
@@ -374,16 +399,32 @@
     <section class="card">
       <h2 data-i18n="ui.cars">Автомобили - Подходит на большинство автомобилей с ГУ на Android!</h2>
       <p class="note" style="margin-top:0;margin-bottom:16px" data-i18n="ui.cars_note">Выберите ГУ — покажем снимки именно с этой машины.</p>
-      <div class="car-switch" role="tablist" aria-label="Выбор автомобиля" data-i18n-attr="aria-label:ui.cars_aria">
-        <button type="button" class="car-btn is-active" data-target="2025" role="tab" aria-selected="true">
-          ГУ · Camry 80 · Highlander 2025
-        </button>
-        <button type="button" class="car-btn" data-target="2026" role="tab" aria-selected="false">
-          ГУ · Highlander 2026
-        </button>
-        <button type="button" class="car-btn" data-target="rav4-2026" role="tab" aria-selected="false">
-          ГУ · RAV4 2026
-        </button>
+      <div class="brand-rows">
+        <div class="brand-row">
+          <img class="brand-logo toyota" src="media/brands/toyota.svg" alt="Toyota" width="120" height="72" />
+          <div class="car-switch" role="tablist" aria-label="Toyota" data-i18n-attr="aria-label:ui.cars_aria_toyota">
+            <button type="button" class="car-btn is-active" data-target="camry-2024-25" role="tab" aria-selected="true" data-i18n="ui.car_camry_2024_25">
+              ГУ · Camry 80 2024-25
+            </button>
+            <button type="button" class="car-btn" data-target="rav4-2026" role="tab" aria-selected="false" data-i18n="ui.car_rav4_2026">
+              ГУ · RAV4 2026
+            </button>
+            <button type="button" class="car-btn" data-target="highlander-2024-25" role="tab" aria-selected="false" data-i18n="ui.car_highlander_2024_25">
+              ГУ · Highlander 2024-25
+            </button>
+            <button type="button" class="car-btn" data-target="2026" role="tab" aria-selected="false" data-i18n="ui.car_highlander_2026">
+              ГУ · Highlander 2026
+            </button>
+          </div>
+        </div>
+        <div class="brand-row">
+          <img class="brand-logo geely" src="media/brands/geely.svg" alt="Geely" width="160" height="48" />
+          <div class="car-switch" role="tablist" aria-label="Geely" data-i18n-attr="aria-label:ui.cars_aria_geely">
+            <button type="button" class="car-btn" data-target="monjaro-2024-25" role="tab" aria-selected="false" data-i18n="ui.car_monjaro_2024_25">
+              ГУ · Monjaro 2024-25
+            </button>
+          </div>
+        </div>
       </div>
       <div class="actions">
         <a class="btn btn-primary" href="https://t.me/Publiclvoid" target="_blank" rel="noopener" data-i18n="hero.activate">Получить активацию</a>
@@ -392,11 +433,15 @@
       </div>
     </section>
 
-    <div id="panel-2025" class="panel is-active" data-car="2025">
+    <div id="panel-2024-25" class="panel is-active" data-car="2024-25">
       <section class="card">
         <h2 data-i18n="ui.on_hu">Как выглядит на ГУ</h2>
-        <p class="note" data-i18n="ui.shots_2025">Снимки: Toyota Camry 80 и Highlander 2025.</p>
+        <p class="note" data-i18n="ui.shots_2024_25">Снимки: Toyota Camry 80 2024-25 и Highlander 2024-25 (общая галерея).</p>
         <div class="gallery">
+          <figure class="shot wide">
+            <img src="media/camry-80/dashboard.jpg" alt="Tune на ГУ Toyota Camry 80" loading="lazy" />
+            <figcaption data-i18n="cap.camry_hu">Camry 80 · интерфейс Tune на головном устройстве</figcaption>
+          </figure>
           <figure class="shot wide">
             <img src="media/home-visualizer.png" alt="Полный экран с визуализатором" loading="lazy" />
             <figcaption data-i18n="cap.full">Полный экран и визуальный эквалайзер — яркость, прозрачность, стиль</figcaption>
@@ -513,10 +558,22 @@
     <div id="panel-rav4-2026" class="panel" data-car="rav4-2026">
       <section class="card">
         <h2 data-i18n="ui.on_hu">Как выглядит на ГУ</h2>
-        <p class="note">Снимки: Toyota RAV4 2026.</p>
+        <p class="note" data-i18n="ui.shots_rav4_2026">Снимки: Toyota RAV4 2026.</p>
         <div class="gallery">
           <figure class="shot wide placeholder">
-            <div class="ph">Скоро здесь появятся снимки с RAV4 2026</div>
+            <div class="ph" data-i18n="ui.soon_rav4_2026">Скоро здесь появятся снимки с RAV4 2026</div>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <div id="panel-monjaro-2024-25" class="panel" data-car="monjaro-2024-25">
+      <section class="card">
+        <h2 data-i18n="ui.on_hu">Как выглядит на ГУ</h2>
+        <p class="note" data-i18n="ui.shots_monjaro_2024_25">Снимки: Geely Monjaro 2024-25.</p>
+        <div class="gallery">
+          <figure class="shot wide placeholder">
+            <div class="ph" data-i18n="ui.soon_monjaro_2024_25">Скоро здесь появятся снимки с Monjaro 2024-25</div>
           </figure>
         </div>
       </section>
@@ -529,7 +586,7 @@
     <a href="https://t.me/Publiclvoid" target="_blank" rel="noopener">@Publiclvoid</a>
     <span id="visit-count" hidden></span>
   </footer>
-  <script src="../js/i18n.js?v=34"></script>
+  <script src="../js/i18n.js?v=36"></script>
   <script src="../js/visits.js" defer></script>
 
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр фото">
@@ -544,15 +601,22 @@
   <script>
     (function () {
       var buttons = document.querySelectorAll(".car-btn");
+      var shared202425 = document.getElementById("panel-2024-25");
       var panels = {
-        "2025": document.getElementById("panel-2025"),
+        "camry-2024-25": shared202425,
+        "highlander-2024-25": shared202425,
+        // old combined hash still opens the shared gallery
+        "2025": shared202425,
         "2026": document.getElementById("panel-2026"),
-        "rav4-2026": document.getElementById("panel-rav4-2026")
+        "rav4-2026": document.getElementById("panel-rav4-2026"),
+        "monjaro-2024-25": document.getElementById("panel-monjaro-2024-25")
       };
 
       function show(id) {
-        Object.keys(panels).forEach(function (key) {
-          panels[key].classList.toggle("is-active", key === id);
+        var target = panels[id];
+        if (!target) return;
+        document.querySelectorAll(".panel").forEach(function (panel) {
+          panel.classList.toggle("is-active", panel === target);
         });
         buttons.forEach(function (btn) {
           var on = btn.getAttribute("data-target") === id;
@@ -566,9 +630,10 @@
 
       buttons.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          show(btn.getAttribute("data-target"));
-          document.getElementById("panel-" + btn.getAttribute("data-target"))
-            .scrollIntoView({ behavior: "smooth", block: "start" });
+          var id = btn.getAttribute("data-target");
+          show(id);
+          var panel = panels[id];
+          if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
 

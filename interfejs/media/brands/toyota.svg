@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 72" role="img" aria-label="Toyota">
+  <!-- Simplified Toyota emblem: three overlapping ellipses -->
+  <g fill="none" stroke="#17233f" stroke-width="5.5" stroke-linecap="round">
+    <ellipse cx="60" cy="36" rx="46" ry="28"/>
+    <ellipse cx="60" cy="36" rx="18" ry="28"/>
+    <ellipse cx="60" cy="28" rx="46" ry="14"/>
+  </g>
+</svg>
