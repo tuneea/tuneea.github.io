@@ -381,6 +381,9 @@
         <button type="button" class="car-btn" data-target="2026" role="tab" aria-selected="false">
           ГУ · Highlander 2026
         </button>
+        <button type="button" class="car-btn" data-target="rav4-2026" role="tab" aria-selected="false">
+          ГУ · RAV4 2026
+        </button>
       </div>
       <div class="actions">
         <a class="btn btn-primary" href="https://t.me/Publiclvoid" target="_blank" rel="noopener" data-i18n="hero.activate">Получить активацию</a>
@@ -506,6 +509,18 @@
         </div>
       </section>
     </div>
+
+    <div id="panel-rav4-2026" class="panel" data-car="rav4-2026">
+      <section class="card">
+        <h2 data-i18n="ui.on_hu">Как выглядит на ГУ</h2>
+        <p class="note">Снимки: Toyota RAV4 2026.</p>
+        <div class="gallery">
+          <figure class="shot wide placeholder">
+            <div class="ph">Скоро здесь появятся снимки с RAV4 2026</div>
+          </figure>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -531,7 +546,8 @@
       var buttons = document.querySelectorAll(".car-btn");
       var panels = {
         "2025": document.getElementById("panel-2025"),
-        "2026": document.getElementById("panel-2026")
+        "2026": document.getElementById("panel-2026"),
+        "rav4-2026": document.getElementById("panel-rav4-2026")
       };
 
       function show(id) {
@@ -557,7 +573,7 @@
       });
 
       var hash = (location.hash || "").replace("#gu-", "");
-      if (hash === "2026" || hash === "2025") show(hash);
+      if (panels[hash]) show(hash);
 
       // Lightbox
       var lb = document.getElementById("lightbox");
