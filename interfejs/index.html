@@ -5,7 +5,7 @@
   <link rel="icon" href="../favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Интерфейс · Tune 🔥</title>
-  <meta name="description" content="Интерфейс Tune 🔥: удобство на ГУ, цветовые схемы, шрифты. Toyota Camry 80 / Highlander / RAV4 и Geely Monjaro." />
+  <meta name="description" content="Интерфейс Tune 🔥: удобство на ГУ, цветовые схемы, шрифты. Toyota Camry 80 / Camry 85 / Highlander / RAV4 и Geely Monjaro." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -406,6 +406,9 @@
             <button type="button" class="car-btn is-active" data-target="camry-2024-25" role="tab" aria-selected="true" data-i18n="ui.car_camry_2024_25">
               ГУ · Camry 80 2024-25
             </button>
+            <button type="button" class="car-btn" data-target="camry-85-2026" role="tab" aria-selected="false" data-i18n="ui.car_camry_85_2026">
+              ГУ · Camry 85 2026
+            </button>
             <button type="button" class="car-btn" data-target="rav4-2026" role="tab" aria-selected="false" data-i18n="ui.car_rav4_2026">
               ГУ · RAV4 2026
             </button>
@@ -502,6 +505,35 @@
       </section>
     </div>
 
+    <div id="panel-camry-85-2026" class="panel" data-car="camry-85-2026">
+      <section class="card">
+        <h2 data-i18n="ui.on_hu">Как выглядит на ГУ</h2>
+        <p class="note" data-i18n="ui.shots_camry_85_2026">Снимки: Toyota Camry 85 2026.</p>
+        <div class="gallery">
+          <figure class="shot wide">
+            <img src="media/camry-85-2026/dashboard1.jpg" alt="Tune на ГУ Toyota Camry 85 2026" loading="lazy" />
+            <figcaption data-i18n="cap.c85_dash1">Camry 85 · интерфейс Tune на головном устройстве</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="media/camry-85-2026/dashboard2.png" alt="Главный экран с виджетами на Camry 85" loading="lazy" />
+            <figcaption data-i18n="cap.c85_widgets">Главный экран с виджетами</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="media/camry-85-2026/radio_list.png" alt="Список станций на Camry 85" loading="lazy" />
+            <figcaption data-i18n="cap.c85_list">Список станций на ГУ</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="media/camry-85-2026/radio_stations.png" alt="Сетка станций на Camry 85" loading="lazy" />
+            <figcaption data-i18n="cap.c85_stations">Сетка станций</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="media/camry-85-2026/cockpit.png" alt="Салон и ГУ Camry 85 2026" loading="lazy" />
+            <figcaption data-i18n="cap.c85_cabin">Салон и ГУ Camry 85 2026</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
     <div id="panel-2026" class="panel" data-car="2026">
       <section class="card">
         <h2 data-i18n="ui.on_hu">Как выглядит на ГУ</h2>
@@ -586,7 +618,7 @@
     <a href="https://t.me/Publiclvoid" target="_blank" rel="noopener">@Publiclvoid</a>
     <span id="visit-count" hidden></span>
   </footer>
-  <script src="../js/i18n.js?v=36"></script>
+  <script src="../js/i18n.js?v=37"></script>
   <script src="../js/visits.js" defer></script>
 
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр фото">
@@ -607,6 +639,7 @@
         "highlander-2024-25": shared202425,
         // old combined hash still opens the shared gallery
         "2025": shared202425,
+        "camry-85-2026": document.getElementById("panel-camry-85-2026"),
         "2026": document.getElementById("panel-2026"),
         "rav4-2026": document.getElementById("panel-rav4-2026"),
         "monjaro-2024-25": document.getElementById("panel-monjaro-2024-25")
