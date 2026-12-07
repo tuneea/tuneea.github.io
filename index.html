@@ -489,7 +489,7 @@
       <p class="lead" data-i18n="hero.lead1">В вашем авто нет FM/AM приемника? Не проблема! Заказывайте разработку ПО для вашего автомобиля и сможете слушать станции своего региона: удобный интерфейс, быстрый поиск станций, управление клавишами на руле, автоматическая работа при включении авто.</p>
       <p class="lead" style="margin-top:14px" data-i18n="hero.lead2">Адаптивный удобный интерфейс который подойдет к Вашему головному устройству на базе Android! 🔥Tune — это ваш выбор.</p>
       <div class="actions">
-        <a class="btn btn-primary" id="go-dl" href="api/go/tuneea.apk" data-i18n="hero.download">Скачать приложение</a>
+        <a class="btn btn-primary" id="go-dl" href="#" data-i18n="hero.download">Скачать приложение</a>
         <a class="btn btn-ghost" href="https://t.me/Publiclvoid" target="_blank" rel="noopener" data-i18n="hero.activate">Получить активацию</a>
       </div>
     </section>
@@ -660,7 +660,7 @@
           <p class="lead" data-i18n="cta.lead">Скачайте приложение и напишите в Telegram или позвоните — поможем с активацией.</p>
         </div>
         <div class="actions" style="margin-top:0">
-          <a class="btn btn-primary" id="go-dl-2" href="api/go/tuneea.apk" data-i18n="cta.download">Скачать</a>
+          <a class="btn btn-primary" id="go-dl-2" href="#" data-i18n="cta.download">Скачать</a>
           <a class="btn btn-ghost" href="https://t.me/Publiclvoid" target="_blank" rel="noopener">Telegram</a>
           <a class="btn btn-ghost" href="https://max.ru/" target="_blank" rel="noopener">Max</a>
           <a class="btn btn-ghost" href="tel:+79047679977">+7 904 767-99-77</a>
@@ -681,16 +681,13 @@
   <script src="js/reviews.js?v=32" defer></script>
   <script src="js/visits.js" defer></script>
   <script>
-    fetch("api/go/latest.json", { cache: "no-store" })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (!j.downloadUrl) return;
-        ["go-dl", "go-dl-2"].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.href = j.downloadUrl;
-        });
-      })
-      .catch(function () {});
+    ["go-dl", "go-dl-2"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+      });
+    });
   </script>
 </body>
 </html>
